@@ -73,7 +73,6 @@ df = pd.read_csv("demo_data/counts/csv_relabund/counts_species_2.csv")
 kpstream = kp.streamgraph(
     df,
     figsize=(12, 6),
-    #fill_alpha=0.2,
     edgecolor="black",
     edge_linewidth = 0.6,
     cmap="tab20",
