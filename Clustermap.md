@@ -17,7 +17,7 @@ This API provides a function to create a clustermap from `KrakenParser` relative
 | `x_axis` | Column name in `df` to be used for the X-axis<br>**TYPE**: `str`<br>**DEFAULT**: `"Sample_id"` |
 | `y_axis` | Column name in `df` to be used for the Y-axis<br>**TYPE**: `str`<br>**DEFAULT**: `"taxon"` |
 | `figsize` | Size of the figure (width, height)<br>**TYPE**: `Tuple[int, int]`<br>**DEFAULT**: `(14, 7)` |
-| `cmap` | Colormap name (e.g. `"tab20"`) or list of HEX colors for groups<br>**TYPE**: `str or List[str]`<br>**DEFAULT**: `"tab20"` |
+| `cmap` | Colormap name<br>**TYPE**: `str`<br>**DEFAULT**: `"Greens"` |
 | `fill_alpha` | Transparency of the filled area<br>**TYPE**: `float`<br>**DEFAULT**: `1.0` |
 | `edgecolor` | Outline color for each stacked area (group layer)<br>**TYPE**: `str or None`<br>**DEFAULT**: `None` |
 | `edge_linewidth` | Width of group layer outlines<br>**TYPE**: `float`<br>**DEFAULT**: `0.3` |
