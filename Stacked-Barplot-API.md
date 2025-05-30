@@ -1,6 +1,7 @@
 # `Stacked Barplot` FUNCTION
 
 This API provides a function to create a stacked bar plot from `KrakenParser` relative abundance tables.
+
 ---
 
 ### PARAMETERS
