@@ -3,7 +3,7 @@
 ## INSTALLATION
 
 ```bash
-conda create -n krakenparser
+conda create -n krakenparser pip -y
 conda activate krakenparser
 pip install krakenparser
 ```
