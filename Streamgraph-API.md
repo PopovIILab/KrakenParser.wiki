@@ -14,6 +14,7 @@ This API provides a function to create a streamgraph from `KrakenParser` relativ
 | `sample_order` | The order of columns (samples) <br>**TYPE**: `list ` |
 | `figsize` | Size of the figure (width, height)<br>**TYPE**: `Tuple[int, int]`<br>**DEFAULT**: `(14, 7)` |
 | `cmap` | Colormap name (e.g. `"tab20"`) or list of HEX colors for groups<br>**TYPE**: `str or List[str]`<br>**DEFAULT**: `"tab20"` |
+| `bar_width` | Width parameter for bars<br>**TYPE**: `float`<br>**DEFAULT**: `0.6` |
 | `fill_alpha` | Transparency of the filled area<br>**TYPE**: `float`<br>**DEFAULT**: `1.0` |
 | `edgecolor` | Outline color for each stacked area (group layer)<br>**TYPE**: `str or None`<br>**DEFAULT**: `None` |
 | `edge_linewidth` | Width of group layer outlines<br>**TYPE**: `float`<br>**DEFAULT**: `0.3` |
@@ -86,7 +87,7 @@ kpstream.plotfig()
 
 **Sample output**:
 
-![kpstream](https://github.com/user-attachments/assets/5c6d930c-e85f-4e2e-9dbf-8caefca49a76)
+![kpstream](https://github.com/user-attachments/assets/8fc09fdb-e397-4c39-9290-ad11da5335a8)
 
 To save the plot:
 
