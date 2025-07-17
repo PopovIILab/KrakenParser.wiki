@@ -105,4 +105,4 @@ white_bg.show()
 
 **Sample output:**
 
-![combined_white](https://github.com/user-attachments/assets/58acea93-f079-46fd-ac4b-d2ac83098c59)
+![combined_white](https://github.com/user-attachments/assets/48b3f6e3-6dd5-4298-a793-23dcd549e90c)
