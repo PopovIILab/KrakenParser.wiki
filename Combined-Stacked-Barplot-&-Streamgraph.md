@@ -56,7 +56,7 @@ kpstream.plotfig()
 
 **Sample output:**
 
-![kpstream_alpha](https://github.com/user-attachments/assets/409bb570-62d9-4060-8f5f-743dc7bc07b4)
+![kpstream_alpha](https://github.com/user-attachments/assets/403d732d-fb4e-4f39-851a-ef8456ccfef4)
 
 ## Step 3: Create combined figure
 
@@ -79,7 +79,7 @@ bottom.show()
 
 **Sample output:**
 
-![combined](https://github.com/user-attachments/assets/4438fa5c-546a-4ece-b738-a0f35932e27c)
+![combined](https://github.com/user-attachments/assets/cd5463f2-143d-4042-a847-1d3db3b50eaf)
 
 ### With white background
 
