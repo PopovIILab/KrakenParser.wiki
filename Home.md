@@ -10,30 +10,56 @@ pip install krakenparser
 
 ## HELP
 
-```bash
+```
 ! KrakenParser -h
 ```
 
 ```
-KrakenParser by Ilia V. Popov
-usage: KrakenParser [--complete] [--kreport2mpa] [--combine_mpa]
-                    [--deconstruct] [--deconstruct_viruses] [--process]
-                    [--txt2csv] [--relabund] [-V]
-
-KrakenParser: Convert Kraken2 Reports to CSV.
-
-options:
-  --complete            Run the full pipeline automated
-  --kreport2mpa         Convert Kraken2 Reports to MPA Format
-  --combine_mpa         Combine MPA Files
-  --deconstruct         Extract Taxonomic Levels from combined MPA file
-  --deconstruct_viruses
-                        Extract Taxonomic Levels from combined MPA file using
-                        only VIRUSES domain
-  --process             Process Extracted Taxonomic Data
-  --txt2csv             Convert TXT to CSV
-  --relabund            Calculate relative abundance
-  -V, --version         show program's version number and exit
+Usage: KrakenParser [OPTIONS] COMMAND [ARGS]...                                
+                                                                                
+ KrakenParser: Convert Kraken2 Reports to CSV and analyze microbial diversity.  
+                                                                                
+ To execute the full pipeline automatically, just use the global options.       
+                                                                                
+ Alternatively, you can run specific parts of the pipeline manually in the      
+ following order:                                                               
+                                                                                
+ mpa ➔ combine ➔ split ➔ process ➔ csv ➔ relabund ➔ diversity                   
+                                                                                
+ Each step behaves as an independent tool. Type 'krakenparser <command> --help' 
+ to see options for a specific step.                                            
+                                                                                
+╭─ Options ────────────────────────────────────────────────────────────────────╮
+│ --input       -i      PATH     Directory containing Kraken2 report files.    │
+│ --output      -o      PATH     Output directory.                             │
+│ --viruses                      Extract only VIRUSES domain taxa in the       │
+│                                pipeline.                                     │
+│ --bacteria                     Extract only BACTERIA domain taxa in the      │
+│                                pipeline.                                     │
+│ --fungi                        Extract only FUNGI kingdom taxa in the        │
+│                                pipeline.                                     │
+│ --archaea                      Extract only ARCHAEA domain taxa in the       │
+│                                pipeline.                                     │
+│ --keep-human                   Do not filter human-related taxa.             │
+│ --version     -V               Show version and exit.                        │
+│ --depth       -d      INTEGER  Rarefaction depth for β-diversity.            │
+│                                [default: 1000]                               │
+│ --seed        -s      INTEGER  Random seed for reproducible rarefaction.     │
+│ --overwrite                    Overwrite the output directory if it already  │
+│                                exists.                                       │
+│ --help        -h               Show this message and exit.                   │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Advanced (Step-by-step pipeline control) ───────────────────────────────────╮
+│ mpa        Convert a Kraken2 report to MetaPhlAn (MPA) format.               │
+│ combine    Combine MPA files into a single tab-delimited table.              │
+│ split      Split a combined MPA table into per-rank TXT files.               │
+│ process    Reads a source file, processes its first line, modifies taxa      │
+│            names in a destination file, and updates it.                      │
+│ csv        Reads a TXT file, reorganizes the data, and converts it into a    │
+│            CSV file.                                                         │
+│ relabund   Calculates taxa relative abundance and saves it to a CSV file.    │
+│ diversity  Calculate α & β-diversities for microbial communities.            │
+╰──────────────────────────────────────────────────────────────────────────────╯
 ```
 
 ## COMPLETE PIPELINE USAGE EXAMPLE
@@ -52,51 +78,50 @@ Then run `KrakenParser`
 **_Input_**
 
 ```
-! KrakenParser --complete -i demo_data/kreports/
+! KrakenParser -i demo_data/kreports/ -o results
 ```
-
-By the key `-i` the path to input file(s) (`kraken2` reports file) must be provided
 
 The resulted output files:
 
 ```
-data/
-├─ kreports/           # Input Kraken2 reports
-├─ mpa/                # Converted MPA files
-├─ COMBINED.txt        # Merged MPA file
-└─ counts/
-   ├─ txt/             # Extracted taxonomic levels in TXT
-   │  ├─ counts_species.txt
-   │  ├─ counts_genus.txt
-   │  ├─ counts_family.txt
-   │  ├─ counts_order.txt
-   │  ├─ counts_class.txt
-   │  └─ counts_phylum.txt
-   └─ csv/             # Total abundance CSV output
-   │  ├─ counts_species.csv
-   │  ├─ counts_genus.csv
-   │  ├─ counts_family.csv
-   │  ├─ counts_order.csv
-   │  ├─ counts_class.csv
-   │  ├─ counts_phylum.csv
-   └─ csv_relabund/    # Relative abundance CSV output
-      ├─ counts_species.csv
-      ├─ counts_genus.csv
-      ├─ counts_family.csv
-      ├─ counts_order.csv
-      ├─ counts_class.csv
-      └─ counts_phylum.csv
+results/
+├─ counts/
+│  ├─ counts_species.csv
+│  ├─ counts_genus.csv
+│  ├─ ...
+│  └─ counts_phylum.csv
+├─ rel_abund/
+│  ├─ ra_species.csv
+│  ├─ ra_genus.csv
+│  ├─ ...
+│  └─ ra_phylum.csv
+├─ diversity/
+│  ├─ alpha_div.csv
+│  ├─ beta_div_bray.csv
+│  └─ beta_div_jaccard.csv
+├─ intermediate/
+│  ├─ mpa/
+│  │  ├─ {sample}.txt
+│  │  ├─ ...
+│  ├─ COMBINED.txt
+│  └─ txt/
+│     ├─ counts_species.txt
+│     ├─ counts_genus.txt
+│     ├─ ...
+│     └─ counts_phylum.txt
+└─ krakenparser.log
 ```
 
 Then group low abundant (<4.0%) taxa on species level
 
 ```
-! KrakenParser --relabund -i demo_data/counts/csv/counts_species.csv -o demo_data/counts/csv_relabund/counts_species_2.csv -O 4
+! KrakenParser relabund -i results/counts/counts_species.csv -o results/rel_abund/ra_species_4.csv -O 4
 ```
 
-The resulted `demo_data/counts/csv_relabund/counts_species_2.csv ` file:
+The resulted `results/rel_abund/ra_species_4.csv ` file:
 
 ```
+Sample_id,taxon,rel_abund_perc
 Sample_id,taxon,rel_abund_perc
 X1,Other (<4.0%),42.686249843331495
 X1,Escherichia coli,12.75490546506176
@@ -113,7 +138,6 @@ X2,Salmonella enterica,10.345628717042564
 X2,Klebsiella pneumoniae,7.063587503374482
 X2,Haemophilus ducreyi,4.68737984800517
 ...
-X8,Other (<4.0%),32.34802433843469
 X8,Bartonella krasnovii,25.39596964453076
 X8,Pediococcus pentosaceus,9.254716232772273
 X8,Latilactobacillus sakei,8.688709539996534
